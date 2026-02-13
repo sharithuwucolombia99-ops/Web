@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>POTATOHUB - Whitelist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;}
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:#050b16;
+color:white;
+text-align:center;
+}
+
+.rgb{
+animation:rgb 6s linear infinite;
+border:3px solid red;
+}
+
+@keyframes rgb{
+0%{border-color:red;}
+33%{border-color:#00f;}
+66%{border-color:#0f0;}
+100%{border-color:red;}
+}
+
+.box{
+max-width:420px;
+margin:40px auto;
+background:rgba(0,0,0,.75);
+padding:25px;
+border-radius:15px;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#0066ff;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.2s;
+}
+
+button:hover{transform:scale(1.04);}
+
+input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:none;
+outline:none;
+font-size:16px;
+margin-top:10px;
+}
+
+.progress{
+height:15px;
+background:#111;
+border-radius:10px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:lime;
+transition:1s;
+}
+
+.timer{
+font-size:22px;
+margin:10px 0;
+}
+
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="box rgb">
+<h1>🥔 POTATOHUB 🥔</h1>
+<p>Whitelist Manager</p>
+
+<div id="login">
+<input id="key" placeholder="Enter Key">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="panel" class="hidden">
+
+<h3>Créditos: <span id="credits">0</span></h3>
+<button onclick="addCredits()">+2 Créditos</button>
+
+<h3>Whitelist Timer</h3>
+<div class="timer" id="time">00:00:00</div>
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<button onclick="extend(1)">+1 Hora (2 créditos)</button>
+<button onclick="extend(6)">+6 Horas (5 créditos)</button>
+
+</div>
+</div>
+
+<script>
+let validKey = "POTATO-2026";
+let credits = 0;
+let timeLeft = 0;
+
+function login(){
+let k = document.getElementById("key").value;
+if(k === validKey){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("panel").classList.remove("hidden");
+}else{
+alert("KEY INVALIDA 💀");
+}
+}
+
+function addCredits(){
+credits += 2;
+document.getElementById("credits").innerText = credits;
+}
+
+function extend(h){
+let cost = h==1?2:5;
+if(credits < cost) return alert("NO HAY CRÉDITOS 😭");
+credits -= cost;
+timeLeft += h*3600;
+document.getElementById("credits").innerText = credits;
+}
+
+setInterval(()=>{
+if(timeLeft>0) timeLeft--;
+let h = Math.floor(timeLeft/3600);
+let m = Math.floor((timeLeft%3600)/60);
+let s = timeLeft%60;
+document.getElementById("time").innerText =
+`${h.toString().padStart(2,"0")}:${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+document.getElementById("bar").style.width = (timeLeft/21600*100)+"%";
+},1000);
+</script>
+
+</body>
+</html>
